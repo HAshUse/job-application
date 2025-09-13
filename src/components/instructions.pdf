@@ -1,0 +1,206 @@
+PreWork — React Internship
+Barabari : Careers & Hiring Portal
+Focus on React and JavaScript. Styling can be minimal. The goal is to build two connected
+pages that feel coherent and are easy to use.
+Feature List (high-depth, relationship-first, plain
+language)
+1) Navigation & Overall Flow
+● The project has two pages that work together:
+○ Careers — where visitors discover roles and narrow down to what fits them.
+○ Job Detail + Application — where a visitor understands a specific role
+and applies for it.
+● The visitor should be able to start at Careers, find a role, and move into its
+detailed view. From there, they should be able to submit an application and get a
+clear confirmation that it was received.
+● A simple top navigation or link(s) should help the visitor:
+○ Go to Careers from anywhere.
+○ Return to Careers after applying.
+2) Page: Careers (/careers)
+Purpose: Help visitors discover open roles quickly and narrow results to something
+relevant.
+What appears on this page
+● Page Title: “Join Barabari”
+● Subtitle: “We’re a tech & design partner. Build products that matter.”
+Search bar
+● What it does: Lets the visitor type words like “React” or “design” to find matching
+roles.
+● How it behaves: As the visitor types, the list adapts to show only roles that match
+the words they entered (for example, in the title or tags).
+● Buttons/Actions:
+○ Search input: Typing in this input changes the visible roles; it’s the main
+way to refine.
+○ (Optional) Clear: If present, a small “Clear” action empties the search and
+restores the full list.
+Filters
+● What they do: Let the visitor focus by department (Engineering, Design, Product,
+Operations), location (Hyderabad (IN), Remote (IN)), and level (Intern, Junior, Mid,
+Senior).
+● How they behave: Choosing any filter shrinks the list to matching roles. Choosing
+multiple filters narrows further. Removing a filter widens the list again.
+● Buttons/Actions:
+○ Filter controls: Each choice updates the list to reflect that preference.
+○ (Optional) Reset filters: A single action that clears all filters and returns to
+the full set of roles.
+Job cards (the list of roles)
+● What they show:
+○ Title (e.g., “Frontend Engineer (React)”)
+○ Location (e.g., “Hyderabad (IN)”)
+○ Level (e.g., “Mid”)
+○ Tags (e.g., React, TypeScript, UI)
+○ Short summary (1–2 lines describing the work)
+● Buttons/Actions on each card:
+○ “View / Apply” (primary button):
+■ Meaning: “I want to learn more about this role and apply.”
+■ What it does: Takes the visitor to the Job Detail + Application page
+for that specific role.
+Empty state
+● If nothing matches the search/filters, show a gentle message:
+○ “No roles match your search. Try clearing filters.”
+○ Include a small action to clear or reset.
+Relationship to the next page
+● Every job card points to its own detail page. The visitor’s choices (search/filters) do
+not have to carry over, but returning from detail to Careers should feel natural.
+3) Page: Job Detail + Application (/careers/:jobId)
+Purpose: Give visitors enough clarity to decide and apply with confidence.
+What appears on this page
+● Job information (for the chosen role):
+○ About the Role: a short paragraph that sets context and the type of work.
+○ Responsibilities: a concise set of bullet points to paint the day-to-day.
+○ What You’ll Need: a small list of expectations or skills to self-check fit.
+○ About Barabari: a short note to introduce the company and its ethos.
+Buttons/Actions atop or near the job info
+● “Back to Careers” (secondary):
+○ Meaning: “I want to keep browsing roles.”
+○ What it does: Returns the visitor to the Careers page.
+● “Apply for this role” (primary, if you choose to separate form visibility):
+○ Meaning: “I’m ready to start the application.”
+○ What it does: Scrolls to or reveals the application form on this page.
+Application form
+● Goal: Collect the information needed to evaluate a candidate fairly and quickly.
+● Fields (exact content and labels):
+○ Full Name (required)
+○ Email (required)
+○ Phone (required)
+○ Portfolio / Website (optional)
+○ Resume (file name recorded; mock is fine)
+○ Cover Letter (required; a short paragraph range is encouraged)
+○ Preferred Location (choose from Hyderabad (IN), Remote (IN))
+○ Notice Period (choose from Immediate, 15 days, 30 days, 60 days)
+What happens as you fill it
+● If a field is missing or doesn’t look right (e.g., email doesn’t look like an email), the
+page should kindly explain what needs fixing near the field.
+● The page should not lose what the visitor already typed when they fix something.
+Buttons/Actions on the form
+● “Submit Application” (primary):
+○ Meaning: “I am ready to send my details for this role.”
+○ What it does:
+1. Checks the information is complete and looks valid.
+2. Saves the application in the project’s storage (this is a local, mock
+save).
+3. Shows a success state on the same page (see below).
+● “Cancel” or “Back to Careers” (secondary, optional near the form):
+○ Meaning: “I want to stop applying right now.”
+○ What it does: Returns the visitor to the Careers page without saving.
+After submission (success state)
+● The page confirms clearly that the application was received.
+● Message copy:
+○ Title: “Application received 🎉”
+○ Body: “Thanks for applying to {Job Title}. We’ll get back to you soon.”
+● Buttons/Actions in success state
+○ “Back to Careers” (primary or secondary):
+■ Meaning: “I’m done here and want to keep browsing.”
+■ What it does: Takes the visitor back to Careers.
+Relationship back to Careers
+● The visitor can comfortably return to browsing, with the sense that their application
+is captured.
+Exact Page Content
+Careers page text
+● Title: Join Barabari
+● Subtitle: We’re a tech & design partner. Build products that matter.
+● Search placeholder: “Search roles (e.g., React, design)”
+● Filters:
+○ Department: Engineering, Design, Product, Operations
+○ Location: Hyderabad (IN), Remote (IN)
+○ Level: Intern, Junior, Mid, Senior
+● Empty state message: “No roles match your search. Try clearing filters.”
+Job Detail sections
+● About the Role (short paragraph per job)
+● Responsibilities (bullets)
+● What You’ll Need (bullets)
+● About Barabari (short paragraph)
+Application success copy
+● Title: “Application received 🎉”
+● Body: “Thanks for applying to {Job Title}. We’ll get back to you soon.”
+● Button: “Back to Careers”
+Jobs Data
+JSON
+[
+{
+"id": "fe-engineer-1",
+"title": "Frontend Engineer (React)",
+"department": "Engineering",
+"location": "Hyderabad (IN)",
+"level": "Mid",
+"tags": ["React", "TypeScript", "UI"],
+"summary": "Build performant, accessible UIs for web
+apps.",
+"description": "You’ll build responsive, accessible
+interfaces in React, collaborate with designers, and ship
+high-quality features.",
+"postedAt": "2025-07-15"
+},
+{
+"id": "product-designer-1",
+"title": "Product Designer",
+"department": "Design",
+"location": "Remote (IN)",
+"level": "Junior",
+"tags": ["Figma", "Prototyping", "UX"],
+"summary": "Design flows, prototypes, and UI systems with
+product teams.",
+"description": "Create wireframes, prototypes, and UI
+components. Collaborate with engineers to deliver delightful
+experiences.",
+"postedAt": "2025-07-10"
+},
+{
+"id": "product-manager-1",
+"title": "Product Manager",
+"department": "Product",
+"location": "Hyderabad (IN)",
+"level": "Senior",
+"tags": ["Roadmapping", "Discovery", "Agile"],
+"summary": "Own product outcomes and collaborate across
+functions.",
+"description": "Drive discovery, define goals, and
+coordinate delivery while measuring impact.",
+"postedAt": "2025-07-05"
+}
+]
+Brand Color Palette (unchanged; derived from deck)
+Use these exact HEX values:
+● Primary: #334499
+● Primary Dark: #2B387C
+● Surface / Background: #FFFFFF
+● Off-White Surface: #FFFFFC
+● Border / Muted Text: #B0AFB5
+React/JS Expectations
+Reviewers will look for:
+● Routing between pages
+● State for search, filters, and form fields
+● Props to pass data into reusable components (cards, inputs, etc.)
+● Controlled inputs and client-side validation
+● A debounce for the search box
+● localStorage to save/read jobs and applications (mock persistence)
+● Array operations (filter/sort/map) to power listings and behavior
+Submission Requirements
+Please submit exactly these items:
+1. GitHub repo URL:
+https://github.com/<your-username>/barabari-careers-portal
+2. A README section titled “Implementation Notes” with:
+○ A short paragraph on what you built
+○ 5–8 bullets explaining where you used: state, props, validation, debounce,
+and storage
+3. Screenshots in /docs/:
+○ docs/careers.png
+○ docs/job-detail.png
